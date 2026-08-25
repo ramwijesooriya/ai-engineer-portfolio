@@ -1,0 +1,180 @@
+"use client";
+
+import * as React from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X, Download } from "lucide-react";
+
+import { cn } from "@/lib/utils";
+import { ButtonLink } from "@/components/ui/button";
+import { navItems, site, socials } from "@/data/portfolio";
+
+export function Navbar() {
+  const [scrolled, setScrolled] = React.useState(false);
+  const [open, setOpen] = React.useState(false);
+  const [active, setActive] = React.useState<string>("#about");
+
+  React.useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Highlight the nav item whose section currently owns the viewport.
+  React.useEffect(() => {
+    const sections = navItems
+      .map((item) => document.querySelector<HTMLElement>(item.href))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActive(`#${visible.target.id}`);
+      },
+      { rootMargin: "-45% 0px -45% 0px", threshold: [0, 0.25, 0.5, 1] },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  // Lock body scroll while the mobile sheet is open.
+  React.useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  return (
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        scrolled
+          ? "border-b border-white/10 bg-background/75 backdrop-blur-xl"
+          : "border-b border-transparent",
+      )}
+    >
+      <nav className="container flex h-16 items-center justify-between gap-4" aria-label="Main">
+        <a href="#top" className="group flex items-center gap-2.5">
+          <span className="relative flex size-8 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-400 to-violet-500 font-mono text-sm font-bold text-slate-950">
+            AW
+          </span>
+          <span className="hidden text-sm font-semibold tracking-tight sm:block">
+            {site.name}
+          </span>
+        </a>
+
+        <ul className="hidden items-center gap-1 md:flex">
+          {navItems.map((item) => (
+            <li key={item.href}>
+              <a
+                href={item.href}
+                aria-current={active === item.href ? "true" : undefined}
+                className={cn(
+                  "relative rounded-full px-3.5 py-2 text-sm transition-colors",
+                  active === item.href
+                    ? "text-foreground"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {active === item.href ? (
+                  <motion.span
+                    layoutId="nav-pill"
+                    className="absolute inset-0 rounded-full bg-white/[0.07]"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                ) : null}
+                <span className="relative">{item.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-2">
+          <div className="hidden items-center gap-1 sm:flex">
+            {socials.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label={social.label}
+                className="flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-white/[0.07] hover:text-foreground"
+              >
+                <social.icon className="size-4" />
+              </a>
+            ))}
+          </div>
+          <ButtonLink
+            href={site.resumeUrl}
+            download
+            variant="outline"
+            size="sm"
+            className="hidden sm:inline-flex"
+          >
+            <Download />
+            CV
+          </ButtonLink>
+          <button
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="flex size-10 items-center justify-center rounded-full border border-white/10 text-foreground md:hidden"
+          >
+            {open ? <X className="size-4" /> : <Menu className="size-4" />}
+          </button>
+        </div>
+      </nav>
+
+      <AnimatePresence>
+        {open ? (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="overflow-hidden border-t border-white/10 bg-background/95 backdrop-blur-xl md:hidden"
+          >
+            <ul className="container flex flex-col py-4">
+              {navItems.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className="block rounded-lg px-2 py-3 text-base text-muted-foreground transition-colors hover:bg-white/[0.05] hover:text-foreground"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+              <li className="mt-3 flex items-center gap-3 border-t border-white/10 pt-4">
+                {socials.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    aria-label={social.label}
+                    className="flex size-10 items-center justify-center rounded-full border border-white/10 text-muted-foreground"
+                  >
+                    <social.icon className="size-4" />
+                  </a>
+                ))}
+                <ButtonLink href={site.resumeUrl} download variant="outline" size="sm">
+                  <Download />
+                  Download CV
+                </ButtonLink>
+              </li>
+            </ul>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+    </header>
+  );
+}
