@@ -1,11 +1,11 @@
 import Image from "next/image";
-import { ArrowUpRight, Github, Link2Off } from "lucide-react";
+import { ArrowUpRight, Github } from "lucide-react";
 
 import { Section } from "@/components/section";
 import { Reveal } from "@/components/reveal";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { accentStyles } from "@/lib/accents";
 import { projects, type Project } from "@/data/portfolio";
@@ -99,9 +99,8 @@ function ProjectCard({ project }: { project: Project }) {
 }
 
 /**
- * Renders a real link when the URL exists in portfolio.ts, and an inert
- * placeholder button when it does not — so the card layout stays intact while
- * the missing URL is still obvious.
+ * Renders nothing when the project has no URL for this link in portfolio.ts —
+ * e.g. a project with no public deployment simply drops its Live Demo button.
  */
 function ProjectLink({
   href,
@@ -114,24 +113,10 @@ function ProjectLink({
   icon: React.ReactNode;
   variant: "primary" | "outline";
 }) {
-  if (!href) {
-    return (
-      <Button
-        type="button"
-        disabled
-        variant="outline"
-        size="sm"
-        title={`Add the ${label} URL in src/data/portfolio.ts`}
-        className="opacity-45"
-      >
-        <Link2Off />
-        {label}
-      </Button>
-    );
-  }
+  if (!href) return null;
 
   return (
-    <ButtonLink href={href} target="_blank" rel="noreferrer noopener" variant={variant} size="sm">
+    <ButtonLink href={href} target="_blank" rel="noopener noreferrer" variant={variant} size="sm">
       {icon}
       {label}
     </ButtonLink>

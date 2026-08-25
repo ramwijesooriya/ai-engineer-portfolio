@@ -212,9 +212,9 @@ export const projects: Project[] = [
       "FastAPI + PostgreSQL persistence layer deployed on Render",
     ],
     tech: ["Groq", "LangGraph", "FastAPI", "PostgreSQL"],
-    // TODO(asanka): add the deployed URL and repository.
-    demoUrl: "",
-    repoUrl: "",
+    demoUrl: "https://tripmate-6shn.onrender.com/",
+    repoUrl:
+      "https://github.com/ramwijesooriya/TripMate-AI-End-to-End-Multi-Agent-Travel-Planner-with-Groq-LangGraph-PostgreSQL-FastAPI",
     thumbnail: "/thumbnails/tripmate-ai.svg",
     accent: "cyan",
   },
@@ -230,9 +230,8 @@ export const projects: Project[] = [
       "Lemon Squeezy subscriptions with webhook-driven entitlement checks",
     ],
     tech: ["Next.js", "FastAPI", "Google Gemini", "Tavily"],
-    // TODO(asanka): add the deployed URL and repository.
-    demoUrl: "",
-    repoUrl: "",
+    demoUrl: "https://ai-research-saas-3p9q.vercel.app/",
+    repoUrl: "https://github.com/ramwijesooriya/ai-research-saas",
     thumbnail: "/thumbnails/ai-researchpro.svg",
     accent: "violet",
   },
@@ -248,8 +247,8 @@ export const projects: Project[] = [
       "Reproducible Docker build for one-command deployment",
     ],
     tech: ["LangChain", "Gemini 2.0 Flash", "Pinecone", "Redis", "Docker"],
-    demoUrl: "",
-    repoUrl: "",
+    // No public deployment — the Live Demo button is omitted for this card.
+    repoUrl: "https://github.com/ramwijesooriya/smart-shop-bot",
     thumbnail: "/thumbnails/smart-shop-ai-agent.svg",
     accent: "emerald",
   },
@@ -265,8 +264,8 @@ export const projects: Project[] = [
       "GitHub Actions pipeline shipping Docker images to AWS EC2 with zero downtime",
     ],
     tech: ["Python", "Flask", "React", "Docker", "AWS EC2", "GitHub Actions"],
-    demoUrl: "",
-    repoUrl: "",
+    // No public deployment — the Live Demo button is omitted for this card.
+    repoUrl: "https://github.com/ramwijesooriya/Home_Price_prediction_MLproject",
     thumbnail: "/thumbnails/house-price-predictor.svg",
     accent: "amber",
   },
