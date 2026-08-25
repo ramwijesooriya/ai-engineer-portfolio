@@ -64,7 +64,8 @@ export function Navbar() {
           <span className="relative flex size-8 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-400 to-violet-500 font-mono text-sm font-bold text-slate-950">
             AW
           </span>
-          <span className="hidden text-sm font-semibold tracking-tight sm:block">
+          {/* Six nav items leave no room for the wordmark until lg. */}
+          <span className="hidden text-sm font-semibold tracking-tight lg:block">
             {site.name}
           </span>
         </a>
@@ -96,7 +97,7 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <div className="hidden items-center gap-1 sm:flex">
+          <div className="hidden items-center gap-1 lg:flex">
             {socials.map((social) => (
               <a
                 key={social.label}

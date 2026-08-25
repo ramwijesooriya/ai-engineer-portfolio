@@ -57,3 +57,32 @@ To add a new project, simply copy the object structure below and paste it at the
   thumbnail: "/thumbnails/new-ai-medical-agent.svg",
   accent: "cyan", // options: cyan | violet | emerald | amber
 }
+```
+
+`demoUrl` is optional — leave it out (as Smart Shop AI Agent and House Price Predictor do) and
+that card simply renders without a **Live Demo** button.
+
+---
+
+## 🏅 How to Manage Certifications
+
+Certificates live in the `certifications` array in the same `src/data/portfolio.ts`, and are
+rendered by an auto-scrolling marquee. Append an object to add one:
+
+```ts
+{
+  title: "Certified Kubernetes Administrator",
+  issuer: "The Linux Foundation",
+  date: "March 2026",
+  link: "https://www.credly.com/badges/your-badge-id",
+  image: "/certificates/cka.jpg",
+  accent: "emerald", // options: cyan | violet | emerald | amber
+}
+```
+
+- Put the certificate screenshot in `public/certificates/` and point `image` at it.
+- `link` is optional. Set it to `"#"` or omit it and the **Verify** button is hidden for that card.
+- The marquee pauses on hover, and collapses to a static grid under `prefers-reduced-motion`.
+
+> The three images currently in `public/certificates/` are generated placeholders —
+> overwrite them with real certificate captures.

@@ -79,6 +79,7 @@ export const navItems = [
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
+  { label: "Certifications", href: "#certifications" },
   { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
 ] as const;
@@ -268,6 +269,46 @@ export const projects: Project[] = [
     repoUrl: "https://github.com/ramwijesooriya/Home_Price_prediction_MLproject",
     thumbnail: "/thumbnails/house-price-predictor.svg",
     accent: "amber",
+  },
+];
+
+/* ------------------------------ Certifications ---------------------------- */
+
+export type Certification = {
+  title: string;
+  issuer: string;
+  date: string;
+  /** Verification URL. "#" (or omitted) hides the Verify button on that card. */
+  link?: string;
+  /** Anything /public can serve — replace with the real certificate capture. */
+  image: string;
+  accent: Accent;
+};
+
+export const certifications: Certification[] = [
+  {
+    title: "DevOps Beginners to Advanced with Projects",
+    issuer: "Udemy",
+    date: "Sept 8, 2025",
+    link: "https://www.udemy.com/certificate/UC-0ef41d90-fd30-4d4d-94ba-09b76e44493a/",
+    image: "/certificates/devops.jpg",
+    accent: "amber",
+  },
+  {
+    title: "The Complete 2024 Web Development Bootcamp",
+    issuer: "Udemy",
+    date: "June 30, 2024",
+    link: "https://www.udemy.com/certificate/UC-6ed0bdd0-3d08-4cfd-8bcc-93901d844e01/",
+    image: "/certificates/web-dev.jpg",
+    accent: "cyan",
+  },
+  {
+    title: "Generative AI: Prompt Engineering Basics",
+    issuer: "Udemy",
+    date: "2024",
+    link: "#",
+    image: "/certificates/gen-ai.jpg",
+    accent: "violet",
   },
 ];
 
