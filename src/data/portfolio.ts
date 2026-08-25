@@ -13,6 +13,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { XIcon } from "@/components/icons/x-icon";
+
 /* -------------------------------------------------------------------------- */
 /*  This file is the single source of truth for the entire portfolio.          */
 /*  Every component maps over the exported arrays below — adding a project,    */
@@ -41,6 +43,9 @@ export const site = {
     "AI/ML Engineer specialising in RAG pipelines, autonomous LLM agents and production MLOps on AWS.",
   /** Drop the file in /public with this exact name to enable the CV button. */
   resumeUrl: "/Asanka_Wijesooriya_AI_Engineer_Resume.pdf",
+  /** Hero portrait — replace /public/profile.jpg with your own photo. */
+  avatar: "/profile.jpg",
+  avatarAlt: "Asanka Wijesooriya",
   url: "https://asanka-ai.vercel.app",
   availability: "Open to AI/ML Engineer roles",
 } as const;
@@ -58,10 +63,14 @@ export const contactChannels = [
   { label: "Location", value: contact.location, href: null, icon: MapPin },
 ] satisfies { label: string; value: string; href: string | null; icon: LucideIcon }[];
 
-// TODO(asanka): swap in your real profile URLs before deploying.
 export const socials: SocialLink[] = [
-  { label: "GitHub", href: "https://github.com/your-username", icon: Github },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/your-profile", icon: Linkedin },
+  { label: "GitHub", href: "https://github.com/ramwijesooriya", icon: Github },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/asanka-wijesooriya-7a9185269/",
+    icon: Linkedin,
+  },
+  { label: "X", href: "https://x.com/ramwijesooriya", icon: XIcon },
 ];
 
 /* ------------------------------- Navigation ------------------------------- */

@@ -38,6 +38,7 @@ src/
 ├── components/
 │   ├── sections/           # hero · about · skills · projects · experience · contact
 │   ├── ui/                 # button · card · badge
+│   ├── icons/x-icon.tsx    # X wordmark, Lucide-compatible prop surface
 │   ├── navbar.tsx          # Sticky nav with scroll-spy + mobile sheet
 │   ├── footer.tsx
 │   ├── reveal.tsx          # Scroll-reveal wrapper (respects reduced motion)
@@ -75,13 +76,16 @@ The card renders automatically. The same pattern applies to `skillCategories`,
 
 Everything below lives in `src/data/portfolio.ts` and is marked with a `TODO(asanka)` comment:
 
-1. **Social links** — replace the placeholder `github.com/your-username` and
-   `linkedin.com/in/your-profile` URLs in `socials`.
-2. **Project links** — fill in `demoUrl` / `repoUrl` for each project. Any link left as an empty
+1. **Project links** — fill in `demoUrl` / `repoUrl` for each project. Any link left as an empty
    string renders as an inert placeholder button instead of a dead link.
-3. **CV** — drop `Asanka_Wijesooriya_AI_Engineer_Resume.pdf` into `public/` so the
+2. **CV** — drop `Asanka_Wijesooriya_AI_Engineer_Resume.pdf` into `public/` so the
    "Download CV" buttons resolve.
+3. **Profile photo** — `public/profile.jpg` currently holds a generated placeholder silhouette.
+   Overwrite it with a real square portrait (≥800×800 works well); no code change needed.
 4. **Canonical URL** — update `site.url` once the domain is live (drives OG/Twitter metadata).
+
+Social links are live: GitHub, LinkedIn and X are defined once in the `socials` array and render
+in the navbar, hero, contact section and footer.
 
 ## 🖼️ Project thumbnails
 
